@@ -1,0 +1,12 @@
+##Housing REV-2 Notes:
+
+###Base Thread Size:
+
+- D=80mm, extrude thread @ M5x0.5 RHT (81.48mm)
+
+
+###Heat Inserts:
+- All heat set inserts are M3x0.5mm, Install length = 3.8mm
+https://www.mcmaster.com/94180A331/
+
+###Parts List (Digikey):
