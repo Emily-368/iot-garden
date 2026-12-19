@@ -490,7 +490,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "Esp32 Sensor.step",
+      "step": "../../SolidWorks/Esp32-Sensor-REV4.step",
       "svg": "",
       "vrml": ""
     },

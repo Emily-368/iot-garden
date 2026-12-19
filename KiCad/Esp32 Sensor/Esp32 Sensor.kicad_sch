@@ -5,6 +5,213 @@
 	(uuid "248aac40-cd45-418b-b672-d088f5e3bdec")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Connector:Conn_01x03_Socket"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03_Socket"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Conn_01x03_Socket_1_1"
+				(polyline
+					(pts
+						(xy -1.27 2.54) (xy -0.508 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy -0.508 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -2.54) (xy -0.508 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 2.032)
+					(mid -0.5058 2.54)
+					(end 0 3.048)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -0.508)
+					(mid -0.5058 0)
+					(end 0 0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0 -3.048)
+					(mid -0.5058 -2.54)
+					(end 0 -2.032)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x07_Socket"
 			(pin_names
 				(offset 1.016)
@@ -380,32 +587,36 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Screw_Terminal_01x03"
-			(pin_names
-				(offset 1.016)
+		(symbol "Device:C"
+			(pin_numbers
 				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J"
-				(at 0 5.08 0)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "Screw_Terminal_01x03"
-				(at 0 -5.08 0)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at 0.9652 -3.81 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -422,7 +633,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Unpolarized capacitor"
 				(at 0 0 0)
 				(effects
 					(font
@@ -431,7 +642,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "screw terminal"
+			(property "ki_keywords" "cap capacitor"
 				(at 0 0 0)
 				(effects
 					(font
@@ -440,7 +651,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "TerminalBlock*:*"
+			(property "ki_fp_filters" "C_*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -449,24 +660,13 @@
 					(hide yes)
 				)
 			)
-			(symbol "Screw_Terminal_01x03_1_1"
-				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
+			(symbol "C_0_1"
 				(polyline
 					(pts
-						(xy -0.5334 2.8702) (xy 0.3302 2.032)
+						(xy -2.032 0.762) (xy 2.032 0.762)
 					)
 					(stroke
-						(width 0.1524)
+						(width 0.508)
 						(type default)
 					)
 					(fill
@@ -475,101 +675,22 @@
 				)
 				(polyline
 					(pts
-						(xy -0.5334 0.3302) (xy 0.3302 -0.508)
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
 					)
 					(stroke
-						(width 0.1524)
+						(width 0.508)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 3.048) (xy 0.508 2.2098)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 0.508) (xy 0.508 -0.3302)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 -2.032) (xy 0.508 -2.8702)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 2.54)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 0)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -2.54)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			)
+			(symbol "C_1_1"
 				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -585,9 +706,9 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -595,24 +716,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -958,9 +1061,31 @@
 			(embedded_fonts no)
 		)
 	)
+	(rectangle
+		(start 177.8 25.654)
+		(end 210.82 30.48)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid 2fbe4a09-53fb-4c45-8c88-ed1008fcb1a9)
+	)
+	(text "C1: 100nF ceramic capacitor\n"
+		(exclude_from_sim no)
+		(at 194.31 27.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "b78f2ada-1585-4e6d-85df-3be021b3bf09")
+	)
 	(text_box "J3: Soil Moisture Sensor\n1 = Signal\n2 = 3v3\n3 = GND"
 		(exclude_from_sim no)
-		(at 147.32 40.64 0)
+		(at 151.13 25.4 0)
 		(size 25.4 12.7)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -980,7 +1105,7 @@
 	)
 	(text_box "J4: Temperature Sensor\n1 = GND\n2 = 3v3\n3 = Signal"
 		(exclude_from_sim no)
-		(at 123.19 40.64 0)
+		(at 127 25.4 0)
 		(size 21.59 12.7)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -1000,7 +1125,7 @@
 	)
 	(text_box "Mounting Holes:\nM3.2mm x 4\nOffset from edges 5.08mm"
 		(exclude_from_sim no)
-		(at 147.32 57.15 0)
+		(at 151.13 41.91 0)
 		(size 25.4 15.24)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -1020,7 +1145,7 @@
 	)
 	(text_box "Push Button:\nWakes ESP-32 from Deepsleep for troubleshooting"
 		(exclude_from_sim no)
-		(at 123.19 57.15 0)
+		(at 127 41.91 0)
 		(size 21.59 15.24)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -1045,6 +1170,18 @@
 		(uuid "0cdb49ff-3196-4097-9c2b-66a26168f5a8")
 	)
 	(junction
+		(at 109.22 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3788264c-7f65-4acc-a268-9a237ce4f126")
+	)
+	(junction
+		(at 119.38 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3b2cd024-b0af-4fe1-85ce-e12621c7a497")
+	)
+	(junction
 		(at 71.12 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1054,7 +1191,7 @@
 		(at 86.36 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b2f656d6-eba8-425f-acce-e484f9c5bd61")
+		(uuid "576cb542-eafc-45ab-a2e4-71f765b7b616")
 	)
 	(no_connect
 		(at 91.44 90.17)
@@ -1094,6 +1231,16 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 73.66) (xy 96.52 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "032a9a93-7605-4b95-b258-9a98920e7dae")
+	)
+	(wire
+		(pts
 			(xy 96.52 66.04) (xy 71.12 66.04)
 		)
 		(stroke
@@ -1114,13 +1261,23 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 76.2) (xy 96.52 66.04)
+			(xy 119.38 85.09) (xy 118.11 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1c03ed17-45b5-4cb7-bbef-f05b06747333")
+		(uuid "0cd4e22d-232a-429b-a221-686c581521dc")
+	)
+	(wire
+		(pts
+			(xy 119.38 73.66) (xy 119.38 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e7091c8-8dc1-4276-ac73-2e7d4238190b")
 	)
 	(wire
 		(pts
@@ -1144,6 +1301,36 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 73.66) (xy 109.22 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "477ddd48-8775-456f-945f-1d429236ed14")
+	)
+	(wire
+		(pts
+			(xy 109.22 85.09) (xy 110.49 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4969999e-d5bb-4493-a215-c213044be087")
+	)
+	(wire
+		(pts
+			(xy 119.38 101.6) (xy 119.38 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c1c7176-1fa1-4970-99d3-b9ca6b56e63c")
+	)
+	(wire
+		(pts
 			(xy 71.12 97.79) (xy 74.93 97.79)
 		)
 		(stroke
@@ -1154,13 +1341,33 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 107.95) (xy 88.9 97.79)
+			(xy 86.36 92.71) (xy 86.36 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8645e1e6-403e-471c-8712-f807e317f5c5")
+		(uuid "66643aec-09fa-4db3-a35c-a31c83d407b7")
+	)
+	(wire
+		(pts
+			(xy 88.9 97.79) (xy 88.9 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92cbffe0-9cba-48cc-9865-cd0859e1ea4c")
+	)
+	(wire
+		(pts
+			(xy 83.82 74.93) (xy 83.82 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99644bab-5f29-4474-b9bb-82a3d6b84bf5")
 	)
 	(wire
 		(pts
@@ -1181,6 +1388,16 @@
 			(type default)
 		)
 		(uuid "a5a4eaa1-e60e-4c27-9556-10fa98f125e9")
+	)
+	(wire
+		(pts
+			(xy 86.36 74.93) (xy 86.36 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b384e89f-e665-43da-80d9-2821f060e487")
 	)
 	(wire
 		(pts
@@ -1214,16 +1431,6 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 92.71) (xy 86.36 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bff59005-5860-4e92-9699-345396305dc0")
-	)
-	(wire
-		(pts
 			(xy 88.9 97.79) (xy 91.44 97.79)
 		)
 		(stroke
@@ -1234,7 +1441,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 95.25) (xy 88.9 76.2)
+			(xy 88.9 74.93) (xy 88.9 95.25)
 		)
 		(stroke
 			(width 0)
@@ -1244,33 +1451,13 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 76.2) (xy 119.38 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd9c41cb-fe75-4dd1-aa75-2ac59929cf82")
-	)
-	(wire
-		(pts
-			(xy 83.82 107.95) (xy 83.82 105.41)
+			(xy 83.82 105.41) (xy 83.82 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d8d5cf34-8572-4e54-90c7-5f8881c4faa9")
-	)
-	(wire
-		(pts
-			(xy 109.22 76.2) (xy 96.52 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5bf3b21-0e8f-43e8-ab4c-52e24e69aa86")
 	)
 	(wire
 		(pts
@@ -1294,13 +1481,13 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 92.71) (xy 86.36 76.2)
+			(xy 109.22 73.66) (xy 109.22 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e78fb46f-d4ec-4c23-9662-4454dea331d3")
+		(uuid "fe307a52-ba69-44fb-b09c-7c0adce52094")
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x07_Socket")
@@ -1310,10 +1497,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1090b27d-341a-4322-978a-5708947aadc1")
 		(property "Reference" "J2"
-			(at 97.79 91.4399 0)
+			(at 98.298 100.584 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1322,7 +1508,7 @@
 			)
 		)
 		(property "Value" "Conn_01x07_Socket"
-			(at 97.79 93.9799 0)
+			(at 98.298 97.282 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1454,34 +1640,32 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x03")
-		(at 86.36 71.12 90)
+		(lib_id "Connector:Conn_01x03_Socket")
+		(at 86.36 69.85 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6f06635f-cbb4-430f-a14a-70b0ff9738fd")
+		(uuid "6960187c-db39-48bc-b371-7a0a3b2706c8")
 		(property "Reference" "J4"
-			(at 85.0899 68.58 0)
+			(at 79.248 70.612 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "Screw_Terminal_01x03"
-			(at 87.6299 68.58 0)
+		(property "Value" "Conn_01x03_Socket"
+			(at 85.09 68.58 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
-			(at 86.36 71.12 0)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Horizontal"
+			(at 86.36 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1490,7 +1674,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 86.36 71.12 0)
+			(at 86.36 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1498,23 +1682,23 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 86.36 71.12 0)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 86.36 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "2"
-			(uuid "726885ce-d406-4de9-bc34-83480852b971")
-		)
-		(pin "3"
-			(uuid "0cfc8770-b6e6-44c9-a7a1-9ed12104fd92")
 		)
 		(pin "1"
-			(uuid "68592d9b-3440-42ea-abe5-027255dc830d")
+			(uuid "57078062-5be5-4cda-9075-f6428d2dfe5a")
+		)
+		(pin "3"
+			(uuid "5c318334-d2d6-4ac3-87a2-6fe1828ca516")
+		)
+		(pin "2"
+			(uuid "a4f4c4f6-3aed-4229-b63d-3de3ecd4d004")
 		)
 		(instances
 			(project ""
@@ -1527,7 +1711,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 57.15 58.42 0)
+		(at 45.72 45.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -1536,7 +1720,7 @@
 		(fields_autoplaced yes)
 		(uuid "80c7cf2b-e643-4576-99c7-14c7744727e9")
 		(property "Reference" "H4"
-			(at 59.69 57.1499 0)
+			(at 48.26 44.4499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1545,7 +1729,7 @@
 			)
 		)
 		(property "Value" "MountingHole"
-			(at 59.69 59.6899 0)
+			(at 48.26 46.9899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1554,7 +1738,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 57.15 58.42 0)
+			(at 45.72 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1563,7 +1747,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 57.15 58.42 0)
+			(at 45.72 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1572,7 +1756,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 57.15 58.42 0)
+			(at 45.72 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1590,81 +1774,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x03")
-		(at 86.36 113.03 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a9105df8-1567-47d3-98ef-d47721488f7b")
-		(property "Reference" "J3"
-			(at 91.44 111.7599 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Screw_Terminal_01x03"
-			(at 91.44 114.2999 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
-			(at 86.36 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 86.36 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 86.36 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "c9673c39-1a78-45df-afa3-6d9b1d74fbe5")
-		)
-		(pin "1"
-			(uuid "5e343b34-6e93-4696-a77e-03340d58c8fc")
-		)
-		(pin "3"
-			(uuid "fc8ff0b0-f596-4c4f-aa9e-898a4dac8352")
-		)
-		(instances
-			(project ""
-				(path "/248aac40-cd45-418b-b672-d088f5e3bdec"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 36.83 50.8 0)
+		(at 25.4 38.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -1673,7 +1784,7 @@
 		(fields_autoplaced yes)
 		(uuid "b41d01e0-e5f9-4ed8-81d4-7a656870b594")
 		(property "Reference" "H1"
-			(at 39.37 49.5299 0)
+			(at 27.94 36.8299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1682,7 +1793,7 @@
 			)
 		)
 		(property "Value" "MountingHole"
-			(at 39.37 52.0699 0)
+			(at 27.94 39.3699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1691,7 +1802,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 36.83 50.8 0)
+			(at 25.4 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1700,7 +1811,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 36.83 50.8 0)
+			(at 25.4 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1709,7 +1820,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 36.83 50.8 0)
+			(at 25.4 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1728,7 +1839,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 36.83 58.42 0)
+		(at 25.4 45.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -1737,7 +1848,7 @@
 		(fields_autoplaced yes)
 		(uuid "bb60b9f7-8abe-4864-b2fd-fa02fab0be33")
 		(property "Reference" "H3"
-			(at 39.37 57.1499 0)
+			(at 27.94 44.4499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1746,7 +1857,7 @@
 			)
 		)
 		(property "Value" "MountingHole"
-			(at 39.37 59.6899 0)
+			(at 27.94 46.9899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1755,7 +1866,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 36.83 58.42 0)
+			(at 25.4 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1764,7 +1875,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 36.83 58.42 0)
+			(at 25.4 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1773,7 +1884,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 36.83 58.42 0)
+			(at 25.4 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1791,35 +1902,33 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 57.15 50.8 0)
+		(lib_id "Device:C")
+		(at 114.3 85.09 90)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c4f5086e-725a-4531-8407-827711615fac")
-		(property "Reference" "H2"
-			(at 59.69 49.5299 0)
+		(uuid "bf02c607-0a19-423c-8ef6-c69a9d7eb7eb")
+		(property "Reference" "C1"
+			(at 114.3 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "MountingHole"
-			(at 59.69 52.0699 0)
+		(property "Value" "C"
+			(at 114.3 80.01 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 57.15 50.8 0)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 118.11 84.1248 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1828,7 +1937,77 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 57.15 50.8 0)
+			(at 114.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 114.3 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "e4fd837c-0dfc-45fe-9954-be5f7a69a433")
+		)
+		(pin "1"
+			(uuid "8db014ae-4490-4c99-b095-52710a30eb16")
+		)
+		(instances
+			(project ""
+				(path "/248aac40-cd45-418b-b672-d088f5e3bdec"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 45.72 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c4f5086e-725a-4531-8407-827711615fac")
+		(property "Reference" "H2"
+			(at 48.26 36.8299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 48.26 39.3699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 45.72 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 45.72 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1837,7 +2016,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole without connection"
-			(at 57.15 50.8 0)
+			(at 45.72 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1862,10 +2041,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c59efd03-ee6c-461a-b337-c8d9b37a0c33")
 		(property "Reference" "J1"
-			(at 81.28 91.4399 0)
+			(at 81.28 101.854 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1874,7 +2052,7 @@
 			)
 		)
 		(property "Value" "Conn_01x07_Socket"
-			(at 81.28 93.9799 0)
+			(at 81.534 98.298 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1940,33 +2118,32 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 114.3 76.2 0)
+		(lib_id "Connector:Conn_01x03_Socket")
+		(at 86.36 114.3 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ed3c3672-c08c-4a12-9396-c367ac98bade")
-		(property "Reference" "SW1"
-			(at 114.3 68.58 0)
+		(uuid "de7fef2b-7cc0-438a-b2e0-8c57ea4515a4")
+		(property "Reference" "J3"
+			(at 79.756 111.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "SW_Push"
-			(at 114.3 71.12 0)
+		(property "Value" "Conn_01x03_Socket"
+			(at 86.36 116.078 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H4.3mm"
-			(at 114.3 71.12 0)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Horizontal"
+			(at 86.36 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1975,7 +2152,78 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 114.3 71.12 0)
+			(at 86.36 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 86.36 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "9a008123-1868-478f-a4cf-701be21fb87d")
+		)
+		(pin "2"
+			(uuid "6ab65887-8c4c-4fec-b3de-f9619ade9ea2")
+		)
+		(pin "1"
+			(uuid "e4d4b167-7dc4-4ccb-8e0a-9ee915faa85b")
+		)
+		(instances
+			(project ""
+				(path "/248aac40-cd45-418b-b672-d088f5e3bdec"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 114.3 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ed3c3672-c08c-4a12-9396-c367ac98bade")
+		(property "Reference" "SW1"
+			(at 114.3 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 114.3 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm_H4.3mm"
+			(at 114.3 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 114.3 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1984,7 +2232,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 114.3 76.2 0)
+			(at 114.3 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
