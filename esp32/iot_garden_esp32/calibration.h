@@ -14,12 +14,12 @@
 // true:  stays awake with USB serial on, for testing and uploading.
 // false: deep sleeps between readings. Use this on battery.
 const bool BENCH_MODE = true;
-const unsigned long BENCH_INTERVAL_S = 10;   // time between readings in BENCH_MODE
+const unsigned long BENCH_INTERVAL_S = 900;   // time between readings in BENCH_MODE
 
 // Time between readings on battery. This is the biggest battery setting:
-// every reading costs one Wi-Fi connection. 600 = 10 minutes. The dashboard
+// every reading costs one Wi-Fi connection. 900 = 15 minutes. The dashboard
 // adjusts its "no data" warning to match automatically.
-const unsigned long SLEEP_INTERVAL_S = 600;
+const unsigned long SLEEP_INTERVAL_S = 900;
 
 // ---------------- Antenna ----------------
 // true:  the external antenna plugged into the U.FL socket.
@@ -27,7 +27,7 @@ const unsigned long SLEEP_INTERVAL_S = 600;
 // To compare them, upload once with each setting at the same spot and compare
 // "Wi-Fi signal (dBm)" on the dashboard (closer to zero is stronger).
 // Leaving this true with no antenna plugged in gives a very weak signal.
-const bool USE_EXTERNAL_ANTENNA = false;
+const bool USE_EXTERNAL_ANTENNA = true;
 
 // ---------------- Service button (optional) ----------------
 // A push button that wakes the board for troubleshooting or a wireless update.
@@ -41,7 +41,7 @@ const bool BUTTON_FITTED = true;
 //   7 = MTDO pad on the back of the board
 //   0 = D0 on the header. Easier to reach, but only while the battery divider
 //       is not fitted, because the divider uses D0.
-const int BUTTON_GPIO = 6;
+const int BUTTON_GPIO = 0;
 // Both modes end on their own after this long, to protect the battery.
 const unsigned long SERVICE_TIMEOUT_S = 600;
 
