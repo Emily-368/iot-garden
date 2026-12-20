@@ -29,7 +29,8 @@ Sensors -> Arduino Uno --USB serial (9600, one JSON line/s)--> Raspberry Pi 4B
 | `pi/garden_bridge.py` | Serial or MQTT reading input (`GARDEN_INPUT`, default `serial`), SQLite logger, MQTT publisher and dashboard (HTML/CSS/JS embedded in `DASHBOARD_HTML`). |
 | `pi/garden-bridge.service` | systemd template. `CHANGE_ME_USER` / `CHANGE_ME_DIR` are filled in by `update.sh`. Don't hardcode them. |
 | `pi/requirements.txt` | pyserial, paho-mqtt (2.x callback API), flask |
-| `update.sh` | Run on the Pi: pulls, then only reinstalls/reflashes/restarts what changed. `--all` forces everything. |
+| `update.sh` | Run on the Pi: pulls, then only reinstalls/reflashes/restarts what changed. `--all` forces everything. Never downloads the folders in `SKIP_DIRS` (`KiCad/`, `SolidWorks/`). Refuses to run on the Mac. |
+| `KiCad/`, `SolidWorks/` | PCB and housing design files. Not on the Pi. If either is renamed, update `SKIP_DIRS` in `update.sh`. SolidWorks parts are stored with Git LFS. |
 | `.gitattributes` | Forces LF endings for code/scripts so files work on the Pi, including from any Windows checkout with `core.autocrlf=true`. |
 
 ## Hardware
@@ -100,6 +101,7 @@ Never edit files directly on the Pi; `git pull --ff-only` will refuse if the Pi 
   `git update-index --chmod=+x update.sh`, or run it as `bash update.sh`.
 - **Divergent branches:** happened once. Use `pull.rebase true` (set per repo on the Mac clone, as `git config --local pull.rebase true`). Never force-push.
 - **Failed updates:** `update.sh` records the last fully applied commit in `.git/garden-applied`, so after a failure (e.g. during a flash) just run it again. `--all` still forces everything.
+- **Skipped folders on the Pi:** `update.sh` sets up a Git sparse checkout plus a `blob:none` fetch filter, and sets `merge.stat false` because the pull summary would download the skipped files.
 - **Uno unplugged:** with `GARDEN_INPUT=mqtt` in `/etc/default/garden-bridge`, `update.sh` skips flashing the Uno.
 - **Serial port:** default `/dev/ttyACM0`; clone boards may be `/dev/ttyUSB0`. User must be in `dialout`.
 - Opening the serial port resets the Uno on every bridge restart, so readings pause briefly. Expected.

@@ -8,6 +8,10 @@
 # - Service file changed -> reinstall it into systemd
 # - Arduino sketch changed -> compile and flash it over USB from the Pi
 #   (skipped when the bridge reads the ESP32 instead: GARDEN_INPUT=mqtt)
+# - KiCad and SolidWorks files -> never downloaded (see SKIP_DIRS)
+#
+# Run this on the Pi only: it removes the SKIP_DIRS folders from the clone it
+# runs in. They stay on GitHub and on the Mac.
 #
 # If a run fails part-way (e.g. the flash), just run it again: it picks up
 # where the last successful update left off.
@@ -21,7 +25,16 @@ ENV_FILE="/etc/default/garden-bridge"
 APPLIED_FILE="$REPO_DIR/.git/garden-applied"   # the commit the last successful update applied
 export PATH="$HOME/.local/bin:$PATH"   # where arduino-cli is installed
 
+# Top-level folders the Pi doesn't need. Names must match the repo exactly,
+# including capitals.
+SKIP_DIRS=("KiCad" "SolidWorks")
+
 cd "$REPO_DIR"
+
+if [[ "$(uname -s)" != "Linux" ]]; then
+  echo "update.sh is for the Pi. On this computer, use: git pull"
+  exit 1
+fi
 
 FORCE=0
 [[ "${1:-}" == "--all" ]] && FORCE=1
@@ -37,8 +50,21 @@ if [[ -r "$ENV_FILE" ]]; then
 fi
 
 BEFORE_PULL="$(git rev-parse HEAD)"
+
+# Keep SKIP_DIRS out of the working folder (Git calls this a sparse checkout).
+# Everything else in the repo, including new folders, is still checked out.
+git config core.sparseCheckout true
+git config core.sparseCheckoutCone false
+{ echo "/*"; printf '!/%s/\n' "${SKIP_DIRS[@]}"; } | git sparse-checkout set --stdin
+
+# The filter makes Git download a file's contents only when it is checked out,
+# so skipped folders aren't downloaded either. Git remembers it for later
+# fetches. The change summary is off because it would read every changed file,
+# which would download the skipped ones after all.
+git config merge.stat false
 echo "Pulling from GitHub..."
-git pull --ff-only
+git fetch --filter=blob:none origin
+git merge --ff-only '@{upstream}'
 NEW="$(git rev-parse HEAD)"
 
 # Compare against the last commit that was fully applied, not the last pull.

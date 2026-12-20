@@ -2,6 +2,22 @@
 
 Bugs fixed and improvements made, with the reasoning behind each one.
 
+## 20 December 2026: the Pi skips the CAD files
+
+`update.sh` no longer downloads `KiCad/` or `SolidWorks/` to the Pi. They stay
+in the repo. Reason: they are most of the repo's size and the Pi never uses them.
+
+- Skipped folders are listed in `SKIP_DIRS` at the top of `update.sh`. Any other
+  new folder still reaches the Pi.
+- If the Pi already has the folders, the next run removes them.
+- A push that only changes CAD files no longer does anything on the Pi beyond
+  recording the new version.
+- `update.sh` now refuses to run on anything but Linux, because it would remove
+  the CAD folders from the Mac copy.
+
+Checked with stand-in Pi clones on the Mac, including one pulling from the real
+GitHub repo. Not yet run on the Pi.
+
 ## 12 November 2026: ESP32 service button
 
 Added an optional push button to the ESP32 sketch (`BUTTON_FITTED` and

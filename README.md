@@ -27,6 +27,9 @@ To Do List.md                       Ideas and next steps
 `update.sh` restarts the bridge if Pi code changed, and compiles and flashes the
 Arduino from the Pi if the sketch changed. Use `--all` to force everything.
 
+The `KiCad/` and `SolidWorks/` folders stay on GitHub and are never downloaded to
+the Pi. To skip another folder, add it to `SKIP_DIRS` at the top of `update.sh`.
+
 Pi-specific settings (serial port, MQTT broker) live in `/etc/default/garden-bridge`
 on the Pi, not in this repo.
 
