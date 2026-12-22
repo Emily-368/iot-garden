@@ -2,6 +2,16 @@
 
 Bugs fixed and improvements made, with the reasoning behind each one.
 
+## 22 December 2026: button start-up delay
+
+The ESP32 sketch now waits 30 ms instead of 5 ms before checking the service
+button at start-up. Reason: the PCB adds a 100 nF debounce capacitor, which
+starts empty and takes about 3 to 6 ms to charge through the chip's pull-up. The
+board could have read that as a press and started in troubleshooting mode.
+
+The cost is 25 ms more awake time per wake, with Wi-Fi off. Compiled with the
+real ESP32 core; not yet run on the board.
+
 ## 20 December 2026: the Pi skips the CAD files
 
 `update.sh` no longer downloads `KiCad/` or `SolidWorks/` to the Pi. They stay

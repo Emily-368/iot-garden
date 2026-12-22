@@ -637,7 +637,9 @@ void setup() {
     bool wokeByButton = esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1;
     rtc_gpio_deinit((gpio_num_t)BUTTON_GPIO);   // hand the pin back after sleep
     pinMode(BUTTON_GPIO, INPUT_PULLUP);
-    delay(5);
+    // At power-on the button's debounce capacitor (100 nF) starts empty, which
+    // looks like a press. Give the pull-up time to charge it.
+    delay(30);
 
     if (wokeByButton || buttonDown()) {
       Press press = timePress();
