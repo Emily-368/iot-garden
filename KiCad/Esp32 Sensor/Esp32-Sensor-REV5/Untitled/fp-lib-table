@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Silkscreen-Art") (type "KiCad") (uri "/Users/emily/Documents/IoT-Garden Monitor/KiCad/Esp32 Sensor/Silkscreen-Art.pretty") (options "") (descr ""))
+)

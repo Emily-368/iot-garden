@@ -28,3 +28,8 @@ DerivedData/
 ~$*
 *.tmp
 *.bak
+
+# KiCad: local history (contains its own Git repository), lock files, temporary exports
+.history/
+~*.lck
+*-unsaved-export-*

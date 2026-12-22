@@ -1,0 +1,8 @@
+Quantity,Manufacturer Part Number,Manufacturer,Customer Reference,Description
+2,PPTC071LFBN-RC,Sullins,J1 J2,"7-way 2.54 mm socket, vertical"
+2,PPTC031LGBN-RC,Sullins,J4 J5,"3-way 2.54 mm socket, right angle"
+2,PRPC007SAAN-RC,Sullins,XIAO pins,"7-way 2.54 mm pin header, vertical"
+5,K104K15X7RF53H5,Vishay,C1 (+4 spare),"100 nF 50 V X7R ceramic, 5 mm lead spacing"
+10,CF14JT1K00,Stackpole,R1 (+9 spare),"1k 5% 1/4 W axial resistor"
+2,B3F-1000,Omron,SW1 (+1 spare),"6 x 6 mm push button, 4.3 mm high"
+10,MPMS 002 0005 PH,B&F Fastener Supply,H1-H4 (+6 spare),"M2 x 5 mm pan head screw"
