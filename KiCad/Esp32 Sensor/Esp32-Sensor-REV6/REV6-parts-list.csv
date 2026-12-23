@@ -1,0 +1,12 @@
+Ref,Qty,Part,Manufacturer part number,Notes
+"J1, J2",2,"7-way LOW-PROFILE socket, vertical",CES-107-01-T-S,"Samtec, 5.08 mm tall. SLW-107-01-T-S (4.57 mm) also fits. The 8.5 mm REV5 sockets do not work with the pogo pins."
+"J6, J7, J8",3,Spring (pogo) pin,0914-1-15-20-77-14-11-0,"Mill-Max. Touch BAT+, BAT- and MTCK under the XIAO."
+J3,1,"JST PH 2-way socket, right angle",S2B-PH-K-S,"Check battery polarity against the + and - marks"
+F1,1,"Resettable fuse, 1.1 A hold, 1812 surface mount",MINISMDC110F-2,"Littelfuse. Must be fitted for D1 to protect safely."
+D1,1,"Schottky diode, 3 A 40 V",1N5822G,"Band goes to the K pad"
+"R2, R3",2,"200k, 1/4 W",CF14JT200K,"Battery divider. 1% parts read more accurately."
+R1,1,"1k, 1/4 W",CF14JT1K00,Button
+"C1, C2",2,"100nF ceramic, 5 mm leads",K104K15X7RF53H5,"Button and battery reading"
+"J4, J5",2,"3-way socket, right angle",PPTC031LGBN-RC,Sensors
+SW1,1,"6 mm button, 4.3 mm high",B3F-1000,
+H1 - H4,4,M2 x 5 mm screws,MPMS 002 0005 PH,
