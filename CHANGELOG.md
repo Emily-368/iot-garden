@@ -2,6 +2,15 @@
 
 Bugs fixed and improvements made, with the reasoning behind each one.
 
+## 23 December 2026: low-battery cutoff raised to 3.4 V
+
+`BATTERY_CRITICAL_MV` is now 3400 instead of 3300. Reason: the REV6.2 board has
+a resettable fuse in the battery line, which drops some voltage during Wi-Fi
+bursts. At 3.3 V a burst could leave about 3.05 V at the board, close to the
+ESP32-C6's 3.0 V minimum, so it could restart. The cost is only about 1% of the
+battery's charge. Calculated from datasheets, not measured. It only takes effect
+with `BATTERY_DIVIDER_FITTED = true`.
+
 ## 22 December 2026: button start-up delay
 
 The ESP32 sketch now waits 30 ms instead of 5 ms before checking the service

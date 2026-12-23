@@ -60,7 +60,7 @@ const bool BATTERY_DIVIDER_FITTED = false;
 const float BATTERY_DIVIDER_RATIO = 2.0;
 // Below this the board leaves Wi-Fi off and sleeps for an hour at a time,
 // until the battery is recharged. Needs the divider fitted.
-const int BATTERY_CRITICAL_MV = 3300;
+const int BATTERY_CRITICAL_MV = 3400;
 // Readings below this mean no battery is connected (USB power only), so the
 // critical check is skipped.
 const int BATTERY_PRESENT_MV = 2000;

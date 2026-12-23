@@ -174,7 +174,7 @@ battery life       = battery mAh × 0.8 / total per day                     (day
 ```
 
 The 0.8 allows for capacity you can't use: the node stops sending below about
-3.3 V, and real capacity is usually a little under the label.
+3.4 V, and real capacity is usually a little under the label.
 
 **Worked example** with a 2,400 mAh battery, 10-minute readings, 1,200 ms
 `awake_ms`, 90 mA awake and 25 µA asleep:
@@ -262,7 +262,7 @@ These confirm the node protects the battery when something is wrong.
 | Pi unreachable | Stop Mosquitto: `sudo systemctl stop mosquitto` | Same backoff. Serial shows `MQTT publish failed` |
 | Recovery | Restore the router or Mosquitto | Readings resume at the normal interval within one backed-off sleep |
 | Dashboard warning | Leave the node off for 3 cycles | Dashboard shows "Last reading … ago. Check the garden sensor." |
-| Low battery | Hard to test safely. Temporarily set `BATTERY_CRITICAL_MV = 4300` in `BENCH_MODE` | Serial shows `Battery critical: skipping Wi-Fi`. Set it back to 3300 afterwards |
+| Low battery | Hard to test safely. Temporarily set `BATTERY_CRITICAL_MV = 4300` in `BENCH_MODE` | Serial shows `Battery critical: skipping Wi-Fi`. Set it back to 3400 afterwards |
 
 ## Settings that change battery life
 
@@ -280,7 +280,7 @@ Listed from largest effect to smallest.
 
 - [ ] `BENCH_MODE = false`
 - [ ] `SLEEP_INTERVAL_S` back to your chosen value (600 by default)
-- [ ] `BATTERY_CRITICAL_MV = 3300`
+- [ ] `BATTERY_CRITICAL_MV = 3400`
 - [ ] Sleep current measured and written down
 - [ ] Typical `awake_ms` written down
 - [ ] Battery fully charged
