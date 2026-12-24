@@ -66,7 +66,7 @@ One JSON object per line, once a second:
 - `GET /` dashboard (phone-first, light/dark, no external JS)
 - `GET /api/latest` latest reading plus `age_s`, and the dashboard settings `device`, `stale_after_s`, `hot_threshold`, `cool_threshold` (used by the iOS app)
 - `GET /api/history?hours=N` bucketed averages, at most ~400 points
-- `GET /api/export.csv?hours=N` every logged row as CSV, including `battery_mv`, `rssi_dbm` and `awake_ms` (used by `esp32/BATTERY_TESTING.md`)
+- `GET /api/export.csv?hours=N` every logged row as CSV, including `battery_mv`, `rssi_dbm`, `awake_ms` and `device` (`Arduino` or `ESP32`, from `GARDEN_INPUT`; blank for rows logged before the column was added) (used by `esp32/BATTERY_TESTING.md`)
 
 The dashboard has no authentication. Remote access is via Tailscale only; never suggest port-forwarding 5000.
 Setup steps are in README "Remote access (Tailscale)": `tailscale up --ssh` on the Pi, key expiry disabled,

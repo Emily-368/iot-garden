@@ -2,6 +2,21 @@
 
 Bugs fixed and improvements made, with the reasoning behind each one.
 
+## 24 December 2026: readings record which device sent them
+
+The Pi's `readings` table and `/api/export.csv` have a new `device` column:
+`Arduino` or `ESP32`. Reason: both boards log to the same table, and nothing
+reliably showed which one a row came from.
+
+- The value comes from the bridge's input mode (`GARDEN_INPUT`), so neither
+  sketch changes.
+- An existing database gets the column when the bridge restarts. Rows logged
+  before that stay blank.
+- In the CSV it is the last column, so existing spreadsheets still line up.
+
+Checked on the Mac with new and existing databases in both modes. Not yet run on
+the Pi.
+
 ## 23 December 2026: low-battery cutoff raised to 3.4 V
 
 `BATTERY_CRITICAL_MV` is now 3400 instead of 3300. Reason: the REV6.2 board has

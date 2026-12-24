@@ -44,7 +44,7 @@ except ImportError:  # MQTT is optional
 
 # ---------------- CONFIG ----------------
 INPUT_MQTT = os.environ.get("GARDEN_INPUT", "serial") == "mqtt"
-DEVICE_NAME = "ESP32" if INPUT_MQTT else "Arduino"   # shown on the dashboard
+DEVICE_NAME = "ESP32" if INPUT_MQTT else "Arduino"   # shown on the dashboard and logged with each reading
 
 SERIAL_PORT = os.environ.get("GARDEN_SERIAL_PORT", "/dev/ttyACM0")
 SERIAL_BAUD = int(os.environ.get("GARDEN_SERIAL_BAUD", "9600"))
@@ -121,6 +121,8 @@ def db_init():
     for column in EXTRA_COLUMNS:
         if column not in existing:
             db_execute(f"ALTER TABLE readings ADD COLUMN {column} REAL")
+    if "device" not in existing:   # rows logged before this column stay empty
+        db_execute("ALTER TABLE readings ADD COLUMN device TEXT")
     db_execute("CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
 
 
@@ -133,10 +135,10 @@ def db_insert(reading):
     try:
         with conn:   # one transaction, so one write to the SD card
             conn.execute(
-                "INSERT INTO readings (ts, temp_c, moisture_pct, battery_mv, rssi, awake_ms) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO readings (ts, temp_c, moisture_pct, battery_mv, rssi, awake_ms, device) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (reading["ts"], reading["temp_c"], reading["moisture_pct"],
-                 reading["battery_mv"], reading["rssi"], reading["awake_ms"]),
+                 reading["battery_mv"], reading["rssi"], reading["awake_ms"], DEVICE_NAME),
             )
             conn.execute(
                 "INSERT OR REPLACE INTO state (key, value) VALUES ('latest', ?)",
@@ -383,14 +385,15 @@ def api_export():
     hours = request.args.get("hours", default=24, type=int)
     hours = max(1, min(hours, KEEP_DAYS * 24))
     rows = db_execute(
-        "SELECT ts, temp_c, moisture_pct, battery_mv, rssi, awake_ms "
+        "SELECT ts, temp_c, moisture_pct, battery_mv, rssi, awake_ms, device "
         "FROM readings WHERE ts >= ? ORDER BY ts",
         (int(time.time()) - hours * 3600,),
         fetch=True,
     )
     out = io.StringIO()
     writer = csv.writer(out)
-    writer.writerow(["time_utc", "ts", "temp_c", "moisture_pct", "battery_mv", "rssi_dbm", "awake_ms"])
+    writer.writerow(["time_utc", "ts", "temp_c", "moisture_pct", "battery_mv", "rssi_dbm", "awake_ms",
+                     "device"])
     for row in rows:
         stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(row[0]))
         writer.writerow([stamp, *("" if v is None else v for v in row)])
