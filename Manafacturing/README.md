@@ -8,7 +8,7 @@
 - Test pads for debugging with multimeter, verify both battery voltage and ESP32 3v3 power output
 
 
-![ESP32 REV6 board, top view](ESP32-REV6.2.png)
+![ESP32 REV6.2 board, top view](ESP32-REV6.2.png)
 
 
 ## Board Parts List (Digikey AUS)
@@ -24,5 +24,30 @@
 | D1 | Schottky diode, 3 A 40 V | [1N5822G](https://www.digikey.com.au/en/products/detail/onsemi/1N5822G/1474217?s=N4IgTCBcDaIIwDkCsAOMYDiIC6BfIA) | 1 | Band goes to the K pad |
 | F1 | Resettable fuse, 1.1 A hold, radial through-hole | [MF-R110](https://www.digikey.com.au/en/products/detail/bourns-inc/MF-R110/259970?s=N4IgTCBcDaILIDEC0AlAjGgDCAugXyA) | 1 | Must be fitted for D1 to protect safely. Fits either way round |
 | SW1 | 6mm button, 4.3mm high | [B3F-1000](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/B3F-1000/33150?s=N4IgTCBcDaIEIGYBiBaAjABiyAugXyA)| 1 | Troubleshooting button, wakes ESP32 from deepsleep | 
+
+## Settings to update in Calibration.h after manafacture
+
+```
+
+BUTTON_GPIO = 6
+BATTERY_DIVIDER_FITTED= true
+BENCH_MODE = false 
+
+```
+
+## Checks after Manafacture
+- Clearance between battery divider resistors and the bottom of the ESP32
+- Pogo pins have enough contact between the pads on the back of the ESP32
+- Reverse polarity protection works correctly
+- Verify traces won't interfer with the uFL antenna
+
+
+### Antenna Checks
+- Get average RSSI values on the breadboard
+- Get average RSSI values on the PCB
+- Compare average values to ensure there isn't any interferance between PCB and the Antenna
+
+
+
 
 

@@ -1459,7 +1459,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at -7 1 0)
+			(at -3.5 0 90)
 			(layer "F.Fab")
 			(uuid "4094664a-5f50-40cd-a6e2-20cd277f5f4a")
 			(effects
@@ -1529,7 +1529,7 @@
 			(uuid "60bd2aaf-b9d0-4e4e-a79d-8895e54c7fa9")
 		)
 		(fp_text user "${REFERENCE}"
-			(at -7 -1.05 0)
+			(at -5.55 0 90)
 			(layer "F.Fab")
 			(uuid "496b1a2f-8d38-455e-a9a1-54eb78750aa5")
 			(effects
@@ -4724,7 +4724,7 @@
 			)
 		)
 		(property "Value" "TestPoint"
-			(at -7 1 0)
+			(at -3.5 -1.5 90)
 			(layer "F.Fab")
 			(uuid "d0e6e9be-6ba1-4fd3-b038-c2403c18fc78")
 			(effects
@@ -4794,7 +4794,7 @@
 			(uuid "8118689a-8d84-4ee7-9a17-707c752f1866")
 		)
 		(fp_text user "${REFERENCE}"
-			(at -7.5 -0.5 0)
+			(at -5 -1.5 90)
 			(layer "F.Fab")
 			(uuid "fecc9d18-c296-4c13-8969-e9fc78b8408f")
 			(effects
