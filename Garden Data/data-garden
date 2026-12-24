@@ -1,0 +1,197 @@
+### Purpose: This is for me to learn how to use the data from the garden-data.csv file to create a prediction model 
+### for soil moisture based on temperature and RSSI values.
+
+
+###########################################
+# Import necessary libraries and settings #
+###########################################
+
+
+# Import libraries for data manipulation and analysis
+import pandas as pd
+from pandas import DataFrame 
+
+# Import libraries for plotting and numerical operations
+import matplotlib.pyplot as plt
+import numpy as np
+import pathlib
+
+# Import system settings 
+import sys
+import os
+
+# Import libraries to check for last modified time of the CSV file
+from datetime import datetime
+from datetime import timedelta
+from pathlib import Path
+
+# Setting Colours for Terminal differentiation
+RED = "\033[31m"
+GREEN = "\033[32m"
+YELLOW = "\033[33m"
+BLUE = "\033[34m"
+RESET = "\033[0m"
+
+
+####################################################################
+# Path to the CSV file and Reading the CSV file into the DataFrame #
+####################################################################
+
+# Define the absolute path to the CSV file as a raw string to avoid issues with backslashes
+path = pathlib.Path(__file__).resolve().parent / 'garden-data.csv'
+
+
+
+#################################################################
+# Check the age of the CSV to ensure current data is being used #
+#################################################################
+
+def get_file_age(file_path):
+    path = pathlib.Path(__file__).resolve().parent / 'garden-data.csv'
+
+    if not path.exists():
+        print(f"{RED} Error: {RESET} '{file_path}' does not exist")
+        return
+
+    mod_timestamp = path.stat().st_atime
+    mod_time = datetime.fromtimestamp(mod_timestamp)
+
+    age = datetime.now() - mod_time
+
+    if age > timedelta(days=1):
+        print(f"{BLUE} File is outdated, run: {RESET} import-garden-data.py ")
+        print(f"{RED} LAST MODIFIED: {RESET} {mod_time.strftime('%Y-%m-%d %H:%M:%S')} ")
+        sys.exit()
+
+    else: 
+        print(f"{YELLOW} File: {RESET} {path.name}")
+        print(f"{YELLOW} Last Modified: {RESET} `{mod_time.strftime('%Y-%m-%d %H:%M:%S')}`")
+        print(f"{YELLOW} Age: {RESET} {age.days} days, {age.seconds // 3600} hours, {(age.seconds // 60) %60} minutes")
+
+
+
+# Read the CSV file into a DataFrame
+df = pd.read_csv(path)
+
+#print(df.head())  # Display the first few rows of the DataFrame to verify successful loading
+
+###################################################
+# Extract the relevant columns from the DataFrame #
+###################################################
+
+temp = df['temp_c'].values
+moisture = df['moisture_pct'].values
+rssi = df['rssi_dbm'].values
+#device = df['device'].values
+
+
+##############################################################################
+# Plotting relationships between soil moisture, temperature, and RSSI values #
+##############################################################################
+
+
+#Plot RSSI over Time (Only for ESP32 devices)
+def plot_rssi(df):
+    # Check if the time_utc column exists in the DataFrame
+
+    if 'time_utc' not in df.columns:
+        print("Error: 'time_utc' column not found in the DataFrame.")
+        return
+    
+    elif 'rssi_dbm' not in df.columns:
+        print(f"Error: 'rssi_dbm' column not found in the DataFrame.")
+        return
+
+    else:
+        rssi_graph = df.plot(x='time_utc', y='rssi_dbm')
+        rssi_graph.set_xlabel('Timestamp')
+        rssi_graph.set_ylabel('RSSI (dBm)')
+        plt.title('RSSI over Time')
+        plt.xticks(rotation=45)
+        plt.tight_layout()  # Adjust layout to prevent clipping of tick-labels
+        plt.show()  # Display the plot
+
+    try:
+        plt.savefig(pathlib.Path(__file__).resolve().parent / 'rssi_over_time.png')  # Save the plot as a PNG file
+        print(f"{GREEN} Plot saved successfully as {RESET} rssi_over_time.png")
+
+    except Exception as e:
+        print(f"{RED} Error saving plot: {RESET} {e}")
+
+
+# Plot Temp over Time (Both Arduino and ESP32)
+def plot_temp(df):
+
+    if 'temp_c' not in df.columns:
+        print(f"Error: 'temp_c' column not found in the DataFrame.")
+        return
+
+    elif 'time_utc' not in df.columns:
+        print(f"Error: 'time_utc' column not found in DataFrame")
+        return
+
+    else:
+        temp_graph = df.plot(x='time_utc', y='temp_c')
+        temp_graph.set_xlabel('Timestamp')
+        temp_graph.set_ylabel('Temperature')
+        plt.title('Temperature over Time')
+        plt.xticks(rotation=45)
+        plt.tight_layout()
+        plt.show()
+
+    try:
+        plt.savefig(pathlib.Path(__file__).resolve().parent / 'temp_over_time.png') # Save the plot as a PNG file
+        print(f"{GREEN} Plot saved successfully as {RESET} 'temp_over_time.png'")
+
+    except Exception as e:
+        print(f"{RED} Error saving plot {RESET} {e}")
+
+
+
+
+
+##########################################
+# Getting stats from the last 24hrs only #
+##########################################
+
+
+# Get stats of RSSI to find optimal placement of sensor
+def rssi_stats(df):
+
+  
+  
+    rssi_avg = df['rssi_dbm'].mean()  
+    rssi_mode = df['rssi_dbm'].mode()
+    rssi_min = df['rssi_dbm'].max() # RSSI is a negative value therefore min is actually the max value i.e closer to 0 and vise versa
+    rssi_min = df['rssi_dbm'].max() 
+
+    if rssi_avg < -60:
+        print(f"{RED} CRITICAL: {RESET} RSSI = {rssi_avg} ")
+
+    elif rssi_avg == 0:
+        print(f"{RED} SOMETHING BROKE")
+
+    else:
+        print(f"{GREEN} ACCEPTABLE: {RESET} RSSI = {rssi_avg}")
+
+    
+
+###########################################
+# User input and executes the given input #
+###########################################
+
+
+if __name__ == "__main__":
+
+    get_file_age('garden-data.csv')
+
+    rssi_stats(df)
+
+    rssi_input = input("Do you want to plot RSSI over time? (yes/no): ").strip().lower()
+    if rssi_input == 'yes':
+        plot_rssi(df)
+
+    temp_input = input("Do you want to plot Temp over time? (yes/no): ").strip().lower()
+    if temp_input == 'yes':
+        plot_temp(df)
+
