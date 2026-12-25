@@ -85,6 +85,42 @@ rssi = df['rssi_dbm'].values
 #device = df['device'].values
 
 
+##########################################
+# Getting stats from the last 24hrs only #
+##########################################
+
+
+# Get stats of RSSI to find optimal placement of sensor
+def rssi_stats(df):
+      
+    rssi_avg = df['rssi_dbm'].mean()
+    rssi_max = df['rssi_dbm'].min() # RSSI is a negative value therefore min is actually the max value i.e closer to 0 and vise versa
+    rssi_min = df['rssi_dbm'].max() 
+
+    if rssi_avg < -60:
+        print(f"{RED} CRITICAL: {RESET} RSSI = {rssi_avg} ")
+
+    elif rssi_avg == 0:
+        print(f"{RED} SOMETHING BROKE")
+
+    else:
+        print(f"{GREEN} ACCEPTABLE: {RESET} RSSI = {rssi_avg}")
+
+    print(f"{YELLOW} Maximum RSSI: {RESET} {rssi_max}")
+    print(f"{YELLOW} Minimum RSSI: {RESET} {rssi_min}")
+
+
+def temp_stats(df):
+
+    temp_avg = df['temp_c'].mean()
+    temp_max = df['temp_c'].max()
+    temp_min = df['temp_c'].min()
+
+    print(f"{YELLOW} AVERAGE TEMP: {RESET} {temp_avg}")
+    print(f"{RED} MAXIMUM TEMP: {RESET} {temp_max}")
+    print(f"{BLUE} MINIMUM TEMP: {RESET} {temp_min}")
+
+
 ##############################################################################
 # Plotting relationships between soil moisture, temperature, and RSSI values #
 ##############################################################################
@@ -108,6 +144,8 @@ def plot_rssi(df):
         rssi_graph.set_ylabel('RSSI (dBm)')
         plt.title('RSSI over Time')
         plt.xticks(rotation=45)
+        plt.plot(df['rssi_dbm'].min(), marker= 'o')
+        #plt.text(x=None, y=None, text=df['rssi_dbm'].min())
         plt.tight_layout()  # Adjust layout to prevent clipping of tick-labels
         plt.show()  # Display the plot
 
@@ -136,6 +174,8 @@ def plot_temp(df):
         temp_graph.set_ylabel('Temperature')
         plt.title('Temperature over Time')
         plt.xticks(rotation=45)
+        plt.plot(df['temp_c'].max())
+        plt.plot(df['temp_c'].min()) 
         plt.tight_layout()
         plt.show()
 
@@ -148,44 +188,23 @@ def plot_temp(df):
 
 
 
-
-
-##########################################
-# Getting stats from the last 24hrs only #
-##########################################
-
-
-# Get stats of RSSI to find optimal placement of sensor
-def rssi_stats(df):
-
-  
-  
-    rssi_avg = df['rssi_dbm'].mean()  
-    rssi_mode = df['rssi_dbm'].mode()
-    rssi_min = df['rssi_dbm'].max() # RSSI is a negative value therefore min is actually the max value i.e closer to 0 and vise versa
-    rssi_min = df['rssi_dbm'].max() 
-
-    if rssi_avg < -60:
-        print(f"{RED} CRITICAL: {RESET} RSSI = {rssi_avg} ")
-
-    elif rssi_avg == 0:
-        print(f"{RED} SOMETHING BROKE")
-
-    else:
-        print(f"{GREEN} ACCEPTABLE: {RESET} RSSI = {rssi_avg}")
-
-    
-
-###########################################
-# User input and executes the given input #
-###########################################
+#######################
+# MAIN FUNCTION CALLS #
+#######################
 
 
 if __name__ == "__main__":
 
     get_file_age('garden-data.csv')
 
-    rssi_stats(df)
+    rssi_stats_input = input("Would you like the most recent rssi stats? (yes/no)").strip().lower()
+    if rssi_stats_input == 'yes':
+        rssi_stats(df)
+
+    temp_stats_input = input("Would you like the most recent temp stats? (yes/no)").strip().lower()
+    if temp_stats_input == 'yes':
+        temp_stats(df)
+
 
     rssi_input = input("Do you want to plot RSSI over time? (yes/no): ").strip().lower()
     if rssi_input == 'yes':
